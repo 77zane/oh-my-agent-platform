@@ -1,0 +1,26 @@
+{
+  "name": "oh-my-agent-platform",
+  "private": true,
+  "type": "module",
+  "//": "runtime-host 不在 workspaces：它是容器内独立构建的产物（见 packages/runtime-host/Dockerfile），用 pnpm，不参与平台宿主侧 npm 工具链。",
+  "workspaces": [
+    "packages/api",
+    "packages/client",
+    "packages/web"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "npm run dev --workspace @oh-my-agent-platform/api",
+    "dev:web": "npm run dev --workspace @oh-my-agent-platform/web",
+    "build": "npm run build --workspaces",
+    "check": "npm run check --workspaces",
+    "image": "docker build -f packages/runtime-host/Dockerfile -t agent-core:dev packages/runtime-host",
+    "test:e2e": "playwright test",
+    "test:e2e:headed": "playwright test --headed",
+    "test:e2e:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.1",
+    "concurrently": "^9.2.1"
+  }
+}
