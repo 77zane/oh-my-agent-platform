@@ -23,8 +23,11 @@ import type { RuntimeDescriptor } from "../runtimes.ts";
 import type { SessionSink } from "../sink.ts";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-// 兄弟目录的 agent-core 仓库（开发期缺省；容器/生产用 AGENT_CORE_ENTRY 指向构建产物）
-const agentCoreRepo = path.resolve(here, "..", "..", "..", "agent-core");
+// agent-core 是独立仓库（oh-my-agent-core），与平台解耦。
+// 生产/容器：AGENT_CORE_ENTRY 指向构建产物（Dockerfile 设置）。
+// 开发缺省：假设与平台仓库并排 clone（<parent>/oh-my-agent-core），或用 AGENT_CORE_REPO 覆盖。
+const agentCoreRepo =
+  process.env.AGENT_CORE_REPO ?? path.resolve(here, "..", "..", "..", "..", "..", "oh-my-agent-core");
 
 export const AGENT_CORE_CAPABILITIES: Capabilities = {
   streamingDeltas: true,
