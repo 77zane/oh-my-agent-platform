@@ -6,6 +6,22 @@ A self-hostable, multi-user platform for running **coding agents** in isolated c
 
 It pairs with [oh-my-agent-core](https://github.com/77zane/oh-my-agent-core) (one of the supported runtimes) but is fully decoupled from it: the platform repo has zero agent-core source — the container image builds it from its own GitHub repo, exactly like it installs `pi` from npm.
 
+## Platform walkthrough
+
+The screenshots below show the platform UI and the complete Skill lifecycle: installing a Skill inside an isolated workspace, invoking it for a real task, and following the agent through to a successful result.
+
+### 1. Install a Skill
+
+![Install a Skill in the Agent Platform workspace](./docs/images/platform-skill-install.png)
+
+### 2. Invoke the Skill for a real task
+
+![Invoke the installed Skill and follow its execution](./docs/images/platform-skill-execution.png)
+
+### 3. Complete the task
+
+![Skill execution completes successfully](./docs/images/platform-skill-result.png)
+
 ## Architecture
 
 Three tiers, each ignorant of the layer below's internals:
