@@ -6,6 +6,22 @@
 
 它与 [oh-my-agent-core](https://github.com/77zane/oh-my-agent-core)（受支持的 runtime 之一）配套，但**完全解耦**：平台仓库里没有一行 agent-core 源码——容器镜像从 agent-core 的独立 GitHub 仓库构建它，正如它从 npm 安装 `pi`。
 
+## 平台操作与 Skill 全流程
+
+以下截图展示了 Agent Platform 的操作界面，以及在隔离工作区中安装 Skill、通过真实任务调用 Skill，直至任务成功完成的全过程。
+
+### 1. 安装 Skill
+
+![在 Agent Platform 工作区中安装 Skill](./docs/images/platform-skill-install.png)
+
+### 2. 调用 Skill 执行实际任务
+
+![调用已安装的 Skill 并查看执行过程](./docs/images/platform-skill-execution.png)
+
+### 3. Skill 执行完成
+
+![Skill 成功完成任务](./docs/images/platform-skill-result.png)
+
 ## 架构
 
 三层，每层都不需要知道下层的内部：
